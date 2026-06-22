@@ -1,0 +1,11 @@
+.DS_Store
+.vscode/*
+.vs/*
+build/*
+out/*
+scratch/*
+CMakeSettings.json
+CMakePresets.json
+imgui.ini
+tools/__pycache__
+settings.json

@@ -1,0 +1,82 @@
+/*
+data.tas
+
+- Define addresses for variables here, and any constants
+*/
+
+.const BACKGROUND_COLOUR $0f0; // green
+
+.const BALL_SPRITEMAP_DATA taslib::SPRITEMAP;
+.const BALL_SPRITE_OFFSET $MMM;
+.const BALL_COLOUR $A00; // red
+
+.const BALL_INIT_POS_X 72;
+.const BALL_INIT_POS_Y 123;
+.const BALL_INIT_VEC_X 1;
+.const BALL_INIT_VEC_Y -1;
+
+.const PADDLE_LENGTH 27;
+.const PADDLE_INIT_POS_X 108;
+.const PADDLE_INIT_POS_Y 162-9;
+.const PADDLE_INIT_VEC_X 0;
+.const PADDLE_INIT_VEC_Y 0;
+.const PADDLE_SPRITEMAP_DATA taslib::SPRITEMAP + 9;
+.const PADDLE_SPRITE_OFFSET data::BALL_SPRITE_OFFSET + 9;
+.const PADDLE_COLOUR $00A; // blue
+.const PADDLE_SCALE_X 3;
+.const PADDLE_SCALE_Y 1;
+
+.const BLOCK_COLOUR $BM0; // orange
+.const BLOCK_LENGTH 27;
+
+// variable addresses
+.const BALL_POS_X $0000MM
+.const BALL_POS_Y $0000ML
+
+.const BALL_VEC_X $0000MK
+.const BALL_VEC_Y $0000MJ
+
+.const PADDLE_POS_X $0000MI
+.const PADDLE_POS_Y $0000MH
+
+.const PADDLE_VEC_X $0000MG
+.const PADDLE_VEC_Y $0000MF
+
+.const A_PRESSED $0000ME;
+.const D_PRESSED $0000MD;
+
+.const RNG_SEED $0000MC;
+
+// graphics
+ball_sprite:
+    $ami    // 00+++++00
+    $dml    // 0+++++++0
+    $mmm    // +++++++++
+    $mmm    // +++++++++
+    $mmm    // +++++++++
+    $mmm    // +++++++++
+    $mmm    // +++++++++
+    $dml    // 0+++++++0
+    $ami    // 00+++++00
+
+paddle_sprite:
+    $mmm
+    $mmm
+    $mmm
+    $mmm
+    $mmm
+    $mmm
+    $mmm
+    $mmm
+    $mmm
+
+background_tile:
+    $mmm $000 $mmm
+    $mmm $000 $mmm
+    $mmm $000 $mmm
+    $000 $mmm $000
+    $000 $mmm $000
+    $000 $mmm $000
+    $mmm $000 $mmm
+    $mmm $000 $mmm
+    $mmm $000 $mmm

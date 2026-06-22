@@ -1,0 +1,44 @@
+/*
+A small demo program that writes the first 40 Fibonacci numbers to memory at $000000
+*/
+
+main:
+    ZERO A;
+    ZERO B;
+    ZERO C;
+    ZERO I; // use as a counter
+    SET D, $000000; // this is equivalent to `ZERO D` but longer...easier to read though
+
+    CALL fibonacci;
+
+    // infinite loop once we're done
+    main::loop:
+        SLEEP;
+        JMP main::loop;
+
+fibonacci:
+    // start
+    SET A, 1;
+    SET B, 1;
+    SET C, 1;
+    SAVE A, D;
+    NEXT D;
+    SAVE B, D;
+    NEXT D;
+    SET I, 2;
+
+    fibonacci::loop:
+        SET C, B;
+        SET B, A;
+        ADC AL, CL;
+        ADC AH, CH;
+
+        SAVE A, D;
+        NEXT D;
+
+        INC I;
+        CMP I, 40;
+        JMP.N fibonacci::loop;
+
+    RET;
+

@@ -1,0 +1,325 @@
+/*
+logic.tas
+
+Run game logic here - check for collisions, key presses and so on
+*/
+
+logic:
+    
+    CALL update_paddle;
+    CALL update_ball;
+    CALL check_for_paddle_ball_collisions;
+    CALL check_for_block_ball_collisions;
+
+update_paddle:
+    PUSH BL;
+    PUSH CL;
+    PUSH DL;
+
+    LOAD BL, data::PADDLE_POS_X;
+
+    update_paddle_velocity:
+    ZERO DL;
+    // if keyboard pressed, update paddle velocity
+    go_left:
+        LOAD CL, data::A_PRESSED;
+        CPZ CL;
+        JMP.Z go_right;
+        DEC DL;
+    go_right:
+        LOAD CL, data::D_PRESSED;
+        CPZ CL;
+        JMP.Z update_paddle_pos;
+        INC DL;
+    
+    update_paddle_pos:
+        ADD BL, DL;
+
+    check_paddle_left_collision:
+        // if pos_x < 0, we've gone through the lhs of the screen
+        CPZ BL;
+        JMP.NN check_paddle_right_collision;
+        ZERO BL;
+        ZERO DL;
+    check_paddle_right_collision:
+        // if pos_x > 243 - PADDLE_LENGTH, we've gone through the rhs
+        CMP BL, 243 - data::PADDLE_LENGTH;
+        JMP.NP move_paddle::end;
+        SET BL, 243 - data::PADDLE_LENGTH;
+        ZERO DL;
+    
+    move_paddle::end:
+        SAVE BL, data::PADDLE_POS_X;
+        SAVE DL, data::PADDLE_VEC_X;
+
+    POP DL;
+    POP CL;
+    POP BL;
+
+    RET;
+
+update_ball:
+    PUSH BL;
+    PUSH CL;
+    PUSH KL;
+    PUSH LL;
+
+    update_ball_pos:
+        LOAD BL, data::BALL_POS_X;
+        LOAD KL, data::BALL_VEC_X;
+        ADD BL, KL;
+        LOAD CL, data::BALL_POS_Y;
+        LOAD LL, data::BALL_VEC_Y;
+        ADD CL, LL;
+    
+    check_ball_wall_collisions:
+        // check for left collisions - if pos_x < 0, we've collided
+        // with the left-hand side of the screen
+        check_left_wall_collision:
+            CPZ BL;
+            JMP.NN check_right_wall_collision;
+            // if we get here, we collided
+            FLIP KL;
+            CALL audio::play_A4_on_triangle;
+            JMP check_top_wall_collision;
+
+        check_right_wall_collision:
+            CMP BL, 243-9;
+            JMP.NP check_top_wall_collision;
+            CALL audio::play_A4_on_triangle;
+            FLIP KL;
+
+        // check for left collisions - if pos_y < 0, we've collided
+        // with the top of the screen
+        check_top_wall_collision:
+            CPZ CL;
+            JMP.NN check_bottom_wall_collision;
+            // if we get here, we collided
+            FLIP LL;
+            CALL audio::play_A4_on_triangle;
+            JMP update_ball_end;
+
+        check_bottom_wall_collision:
+            CMP CL, 162-9;
+            JMP.NP update_ball_end;
+            // we've hit the bottom wall - need to respawn the ball
+            CALL respawn_ball;
+
+    update_ball_end:
+        // write our new values back to their variables in memory
+        SAVE BL, data::BALL_POS_X;
+        SAVE CL, data::BALL_POS_Y;
+        SAVE KL, data::BALL_VEC_X;
+        SAVE LL, data::BALL_VEC_Y;
+
+    POP LL;
+    POP KL;
+    POP CL;
+    POP BL;
+
+    RET;
+
+respawn_ball:
+    // BL is the ball's x position
+    // CL is the ball's y position
+    // KL is the ball's x velocity
+    // LL is the ball's y velocity
+
+    // want to set BL to a random value between 0 and 121
+    // want to set CL to a random value between 0 and 121
+    // why 121? 5 trits wide (and nicely fits on screen)
+
+    PUSH A;
+
+    // shuffle our rng seed along (not sure how effective this actually is!)
+    LOAD A, data::RNG_SEED;
+    TADD AL, BL;
+    TADD AH, CL;
+    SHL A;
+    SAVE A, data::RNG_SEED;
+
+    SET BL, AH;
+    TMUL BL, $0dm; // (zero out all but top 5 trits - value is now between -121 and 121)
+    CPZ BL;
+    JMP.P respawn_ball::set_y;
+    FLIP BL; // BL < 0; make sure it's positive
+
+    respawn_ball::set_y:
+    ADD BL, 54; // push new x_pos along a bit
+    SET CL, AL;
+    TMUL CL, $0dm;
+    CPZ CL;
+    JMP.P respawn_ball::set_x_vel;
+    FLIP CL;
+
+    respawn_ball::set_x_vel:
+    ADD CL, 54;
+    SET KL, AL;
+    TMUL KL, $00d; // get trit 0-1
+    JMP.NZ respawn_ball::set_y_vel;
+    INC KL;
+
+    respawn_ball::set_y_vel:
+    SET LL, AH;
+    TMUL LL, $00d;
+    JMP.P respawn_ball::end;
+        SET LL, 1;
+
+    respawn_ball::end:
+    CALL audio::play_A3_on_triangle;
+    POP A;
+
+    RET;
+
+check_for_paddle_ball_collisions:
+    // need to check four things
+    // - ball.x < paddle.x + paddle.length
+    // - ball.x > paddle.x
+    // - ball.y + 9 > paddle.y
+    // - ball.y < paddle.y + 9
+
+    PUSH B; // store ball pos in B
+    PUSH C; // store paddle pos in C
+    PUSH D; // do work here
+
+    ZERO D;
+
+    LOAD BL, data::BALL_POS_X;
+    LOAD BH, data::BALL_POS_Y;
+    LOAD CL, data::PADDLE_POS_X;
+    LOAD CH, data::PADDLE_POS_Y;
+
+    // first, check ball.x < paddle.x + paddle.length
+    check_ball_x_lt:
+        SET DL, CL;
+        ADD DL, data::PADDLE_LENGTH;
+        CMP BL, DL;
+        JMP.NN paddle_ball_no_collision;
+
+    // next, check ball.x > paddle.x
+    check_ball_x_gt:
+        CMP BL, CL;
+        JMP.NP paddle_ball_no_collision;
+    
+    // next, check ball.y + 9 > paddle.y
+    check_ball_y_lt:
+        SET DL, BH;
+        ADD DL, 9;
+        CMP DL, CH;
+        JMP.NP paddle_ball_no_collision;
+
+    // finally, check ball.y < paddle.y + 9    
+        SET DL, CH;
+        ADD DL, 9;
+        CMP BH, DL;
+        JMP.NN paddle_ball_no_collision;
+
+    paddle_ball_collision_occurred:
+        // if we get here, all four conditions are true, we have a collision!
+        // add the x-velocity of the paddle to the x-velocity of the ball
+        // flip the y-velocity of the ball
+        // then save the new x and y velocity of the ball
+        LOAD BL, data::BALL_VEC_X;
+        LOAD BH, data::BALL_VEC_Y;
+        LOAD CL, data::PADDLE_VEC_X;
+
+        ADD BL, CL;
+        FLIP BH;
+
+        SAVE BL, data::BALL_VEC_X;
+        SAVE BH, data::BALL_VEC_Y;
+
+        CALL audio::play_A5_on_square;
+    
+    paddle_ball_no_collision:
+        // nothing to do if we have no collision
+
+    POP D;
+    POP C;
+    POP B;
+    RET;
+
+check_for_block_ball_collisions:
+    // loop through all 54 blocks and check for collisions with ball
+
+    PUSH B;
+    PUSH C;
+    PUSH D;
+    PUSH E;
+    PUSH F;
+
+    ZERO C;
+    SET D, taslib::SPRITE_BUFFER + 81; // set pointer to sprite 9 in sprite buffer
+
+    check_for_block_ball_collisions::loop:
+
+        // only check collision if sprite is active
+        LOAD BL, D;
+        TMUL BL, $00m;
+        CPZ BL;
+        JMP.Z check_for_block_ball_collisions::end;
+
+        // fetch ball position
+        LOAD BL, data::BALL_POS_X;
+        LOAD BH, data::BALL_POS_Y;
+        // fetch block position (EL = block.x, EH = block.y)
+        ADC DL, 3;
+        ADC DH, 0;
+        LOAD E, D;
+        SBC DL, 3;
+        SBC DH, 0;
+
+        // first, check ball.x < block.x + block.length
+        check_for_block_ball_collisions::check_ball_x_lt:
+            SET FL, EL;
+            ADD FL, data::BLOCK_LENGTH;
+            CMP BL, FL;
+            JMP.NN check_for_block_ball_collisions::end;
+
+        // next, check ball.x > block.x
+        check_for_block_ball_collisions::check_ball_x_gt:
+            CMP BL, EL;
+            JMP.NP check_for_block_ball_collisions::end;
+    
+        // next, check ball.y + 9 > block.y
+        check_for_block_ball_collisions::check_ball_y_lt:
+            SET FL, BH;
+            ADD FL, 9;
+            CMP FL, EH;
+            JMP.NP check_for_block_ball_collisions::end;
+
+        // finally, check ball.y < block.y + 9
+            SET FL, EH;
+            ADD FL, 9;
+            CMP BH, FL;
+            JMP.NN check_for_block_ball_collisions::end;
+
+        check_for_block_ball_collisions::collision_occurred:
+            // if we get here, all four conditions are true, we have a collision!
+            // flip the y-velocity of the ball
+            // then save the new y velocity of the ball
+            LOAD BH, data::BALL_VEC_Y;
+            FLIP BH;
+            SAVE BH, data::BALL_VEC_Y;
+
+        // set sprite mode to 0 - don't draw it any more
+        LOAD BL, D;
+        TMUL BL, $mm0;
+        SAVE BL, D;
+
+        CALL audio::play_A5_on_square;
+
+    check_for_block_ball_collisions::end:
+        ADC DL, 9;
+        ADC DH, 0;
+        INC C;
+        CMP C, 54;
+        JMP.N check_for_block_ball_collisions::loop;
+
+    POP F;
+    POP E;
+    POP D;
+    POP C;
+    POP B;
+
+    RET;

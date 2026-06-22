@@ -1,0 +1,11 @@
+{
+    "asm": "MkaMkbLa0{taslib::JUMP_TABLE_START}Lb0{dummy_interrupt}EbaMbaCa0{taslib::JUMP_TABLE_START+1458}jC0{loop_start}MKbMKa0J00I0",
+    "consts": {},
+    "dests": {
+        "dummy_interrupt": 19,
+        "loop_start": 8,
+        "setup_interrupts": 0
+    },
+    "filename": "interrupts",
+    "length": 20
+}

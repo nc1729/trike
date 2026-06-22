@@ -1,0 +1,12 @@
+{
+    "asm": "M0aM0bM0cM0iLd0000000J00{fibonacci}00Dj00{main::loop}La000a000Lb000a000Lc000a000EadMbdEbdMbdLi000b000LcbLbabacbACEadMbdMaiCi00am000jb0{fibonacci::loop}0J0",
+    "consts": {},
+    "dests": {
+        "fibonacci": 14,
+        "fibonacci::loop": 30,
+        "main": 0,
+        "main::loop": 10
+    },
+    "filename": "fibonacci",
+    "length": 44
+}

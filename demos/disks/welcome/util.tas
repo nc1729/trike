@@ -1,0 +1,65 @@
+/*
+------------------------------
+util.tas
+
+General helper methods go here
+------------------------------
+*/
+
+/*
+memcpy
+    Copy a given number num of trytes from source address to destination address.
+
+Input args:
+    B - source address
+    C - dest address
+    D - number of trytes to copy (18-trit unsigned)
+*/
+memcpy:
+    PUSH EL;
+
+    memcpy::loop:
+        // if number of trytes left to copy is zero, exit
+        CPZ D
+        JMP.Z memcpy::end;
+
+        // load from source address in B, save to dest address in C
+        LOAD EL, B;
+        SAVE EL, C;
+        // increment B, C pointers
+        INC B; INC C;
+        // decrement tryte count
+        DEC D;
+        JMP memcpy::loop;
+
+    memcpy::end:
+        POP EL;
+        RET;
+
+
+/*
+setinterrupt
+
+Input args:
+    B - interrupt number (use low 6 trits)
+    C - interrupt handler
+*/
+setinterrupt:
+    PUSH D;
+
+    SET D, taslib::JUMP_TABLE_MID;
+
+    // get offset of interrupt number in jump table by doubling the number
+    // also zero out top 3 trits
+    ZERO BH;
+    TMUL BL, $0mm;
+    ADD BL, BL;
+    ADC DL, BL;
+    ADC DH, BH;
+
+    // save interrupt handler pointer to place in jump table
+    SAVE C, D;
+
+    POP D;
+
+    RET;

@@ -1,0 +1,11 @@
+{
+    "asm": "mkeMcdjc0{memcpy::end}debDecMabMacMAdj00{memcpy::loop}mKe0J0",
+    "consts": {},
+    "dests": {
+        "memcpy": 0,
+        "memcpy::end": 13,
+        "memcpy::loop": 1
+    },
+    "filename": "util",
+    "length": 15
+}

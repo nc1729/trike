@@ -1,0 +1,10 @@
+{
+    "asm": "J00{init::init}mkbdb0{taslib::PPU_STATUS}ib0MMEDb0{taslib::PPU_STATUS}mKb00Dj00{loop}",
+    "consts": {},
+    "dests": {
+        "loop": 13,
+        "main": 0
+    },
+    "filename": "main",
+    "length": 17
+}

@@ -1,0 +1,27 @@
+{
+    "asm": "J00{load_tilemap}J00{setup_palettes}J00{setup_sprites}J00{setup_background}J00{setup_blocks}J00{setup_interrupts}J00{setup_state}0J0mkblb000aDb0{taslib::DISK_PAGE}db0{taslib::DISK_CONTROL}ib0MMKDb0{taslib::DISK_CONTROL}db0{taslib::DISK_CONTROL}kb000ajC0{disk_read_loop}MkbLb0{taslib::DISK_BUFFER}MkcLc0{taslib::TILEMAP}MkdLd000000aJ00{util::memcpy}MKdMKcMKbmKb0J0MkbmkcLb0{taslib::PALETTES+363}lc000ADcbMablc0000DcbMablc0AA0Dcbab000llc0[data::BACKGROUND_COLOUR]DcbmKcMKb0J0MkbmkcmkdMkeLb0{data::ball_sprite}Le0{data::BALL_SPRITEMAP_DATA}m0cddbDdeMabMaemaccc000ijb0{ball_sprite_loop}Lb0{data::paddle_sprite}Le0{data::PADDLE_SPRITEMAP_DATA}m0cddbDdeMabMaemaccc000ijb0{paddle_sprite_loop}MKemKdmKcMKb0J0MkbMkcmkdMkbLb0{data::background_tile}MkcLc0{taslib::TILEMAP+19656}MkdLd00a0000J00{util::memcpy}MKdMKcMKbLc0{taslib::TILE_BUFFER_0}ld00mmDdcMacCc0{taslib::TILE_BUFFER_0+972}jb0{background_tile_loop}Lb0{__str__0}Lc0{taslib::TILE_BUFFER_1+293}ddbmcdjc0{message_loop_end}ad0[PALETTE_NUMBER*729]DdcMabMacj00{message_loop}mKdMKcMKb0J0MkbMkcMkdM0cLd0{taslib::SPRITE_BUFFER+81}le000ADedMadle0[data::PADDLE_SPRITE_OFFSET]DedMadle00iiDedMadlbclecmLbmLbke000dmcejD0{setup_blocks::after_correction}ae000imAbmlemlemleDedMadmlbmlbDbdMadle00caDedMadm0eDedMadDedMadle0[data::BLOCK_COLOUR]DedMadMacCc00b0000jb0{setup_blocks::loop}MKdMKcMKb0J00FmMkbLb0{taslib::PPU_READY}MkcLc0{draw::draw}J00{util::setinterrupt}MKcMKbMkbLb0{taslib::DEVICE_ZERO_TRIKE_READ_REQUEST}MkcLc0{keyboard::key_pressed}J00{util::setinterrupt}MKcMKb0FM0J0mkblb0[data::BALL_INIT_POS_X]Db0{data::BALL_POS_X}lb0[data::BALL_INIT_POS_Y]Db0{data::BALL_POS_Y}lb0[data::BALL_INIT_VEC_X]Db0{data::BALL_VEC_X}lb0[data::BALL_INIT_VEC_Y]Db0{data::BALL_VEC_Y}lb0[data::PADDLE_INIT_POS_X]Db0{data::PADDLE_POS_X}lb0[data::PADDLE_INIT_POS_Y]Db0{data::PADDLE_POS_Y}lb0[data::PADDLE_INIT_VEC_X]Db0{data::PADDLE_VEC_X}lb0[data::PADDLE_INIT_VEC_Y]Db0{data::PADDLE_VEC_Y}lb0abcDb0{data::RNG_SEED}lb0DEFDb0{data::RNG_SEED+1}mKb0J00cf0dG0d00dI0dc0da0dG0ae0dh0dc0ae0dh0df0dC0dA0dG0af000",
+    "consts": {
+        "PALETTE_NUMBER": "0"
+    },
+    "dests": {
+        "__str__0": 335,
+        "background_tile_loop": 157,
+        "ball_sprite_loop": 99,
+        "disk_read_loop": 36,
+        "init": 0,
+        "load_tilemap": 22,
+        "message_loop": 171,
+        "message_loop_end": 184,
+        "paddle_sprite_loop": 116,
+        "setup_background": 131,
+        "setup_blocks": 188,
+        "setup_blocks::after_correction": 220,
+        "setup_blocks::loop": 195,
+        "setup_interrupts": 253,
+        "setup_palettes": 64,
+        "setup_sprites": 88,
+        "setup_state": 282
+    },
+    "filename": "init",
+    "length": 353
+}

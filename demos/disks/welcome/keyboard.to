@@ -1,0 +1,16 @@
+{
+    "asm": "Mkcmkddd0{KEYBOARD_BUFFER+KEY_A_OFFSET}Dd0{data::A_PRESSED}dd0{KEYBOARD_BUFFER+KEY_D_OFFSET}Dd0{data::D_PRESSED}Lc0{KEYBOARD_STATUS}ddckd0m0mKd00m0DdcmKdMKc0I0",
+    "consts": {
+        "KEYBOARD_BUFFER": "taslib::DEVICE_BUFFERS",
+        "KEYBOARD_STATUS": "taslib::DEVICE_STATUS",
+        "KEY_A_OFFSET": "54",
+        "KEY_D_OFFSET": "57"
+    },
+    "dests": {
+        "key_pressed": 0,
+        "was_a_button_pressed": 2,
+        "was_d_button_pressed": 8
+    },
+    "filename": "keyboard",
+    "length": 26
+}

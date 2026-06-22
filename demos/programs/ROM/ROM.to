@@ -1,0 +1,11 @@
+{
+    "asm": "M0aM0bM0cJ00{interrupts::setup_interrupts}db0{taslib::DISK_INFO}kb000ajd0{disk_connected}000m0cDc0{taslib::DISK_PAGE}db0{taslib::DISK_CONTROL}ib0MMKDb0{taslib::DISK_CONTROL}db0{taslib::DISK_CONTROL}kb000ajC0{disk_read_loop}MkbLb0{taslib::DISK_BUFFER+729}MkcLc0{taslib::WORK_RAM}MkdLd0A0000cJ00{util::memcpy}MKdMKcMKb0F0j00{taslib::WORK_RAM}",
+    "consts": {},
+    "dests": {
+        "disk_connected": 15,
+        "disk_read_loop": 27,
+        "main": 0
+    },
+    "filename": "ROM",
+    "length": 57
+}

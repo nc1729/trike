@@ -1,0 +1,13 @@
+{
+    "asm": "J00{logic::logic}J00{draw_ball}J00{draw_paddle}J00{scroll_background}mkbdb0{taslib::PPU_STATUS}ib0MMEDb0{taslib::PPU_STATUS}mKb0I0mkbmkcMkdmkedb0{data::BALL_POS_X}dc0{data::BALL_POS_Y}Ld0{taslib::SPRITE_BUFFER+9}le000ADedMadle0[data::BALL_SPRITE_OFFSET]DedMadle00iiDedMadDbdMadDcdMadle00aaDedMadm0eDedMadm0eDedMadle0[data::BALL_COLOUR]DedMadmKeMKdmKcmKb0J0mkbmkcMkdmkedb0{data::PADDLE_POS_X}dc0{data::PADDLE_POS_Y}Ld0{taslib::SPRITE_BUFFER}le000ADedMadle0[data::PADDLE_SPRITE_OFFSET]DedMadle00iiDedMadDbdMadDcdMadle00caDedMadm0eDedMadm0eDedMadle0[data::PADDLE_COLOUR]DedMadmKeMKdmKcmKb0J0mkbdb0{taslib::TILE_LAYER_0_OFFSET_X}cb00c0jb0{scroll_background::increment}lb000AmabDb0{taslib::TILE_LAYER_0_OFFSET_X}Db0{taslib::TILE_LAYER_0_OFFSET_Y}mKb0J0",
+    "consts": {},
+    "dests": {
+        "draw": 0,
+        "draw_ball": 23,
+        "draw_paddle": 71,
+        "scroll_background": 119,
+        "scroll_background::increment": 130
+    },
+    "filename": "draw",
+    "length": 139
+}

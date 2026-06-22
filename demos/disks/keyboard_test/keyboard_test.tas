@@ -1,0 +1,37 @@
+.const KEYBOARD_BUFFER_KEY_A 54
+.const DEVICE_0_BUFFER taslib::DEVICE_BUFFERS;
+
+main:
+    PRI 13;
+    // set device 0 read interrupt
+    SET A, taslib::JUMP_TABLE_MID + (taslib::DEVICE_ZERO_TRIKE_READ_REQUEST * 2);
+    SET B, device_0_ready_for_input;
+    SAVE B, A;
+    PRI 0;
+
+busy:
+    JMP busy; // busy loop forever
+
+/*
+external device 0 triggers this interrupt
+trike's device manager has already copied the device's internal buffer to trike memory
+*/
+device_0_ready_for_input:
+    PUSH C;
+    PUSH DL;
+    PUSH EL;
+    // count the number of times we've pressed A...
+    SET C, taslib::DEVICE_BUFFERS + KEYBOARD_BUFFER_KEY_A;
+    LOAD DL, C;
+    LOAD EL, $000000;
+    ADD DL, EL;
+    SAVE DL, $000000;
+    SET C, taslib::DEVICE_STATUS;
+    LOAD DL, C;
+    // set trit 1 to 0 to signal we're done reading
+    TMUL DL, $mmj;
+    SAVE DL, C;
+    POP EL;
+    POP DL;
+    POP C;
+    RFI;

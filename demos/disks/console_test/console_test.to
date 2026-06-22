@@ -1,0 +1,24 @@
+{
+    "asm": "0FmLa0{taslib::JUMP_TABLE_MID+INT_NUMBER_CIN_READY*2}Lb0{cin_ready}EbaLa0{taslib::JUMP_TABLE_MID+INT_NUMBER_COUT_READY*2}Lb0{cout_ready}Eba0F0j00{busy}MkbMkcmkdLb0{CONSOLE_BUFFER}Lc0{WORK_BUFFER}ddbDdcMabMacmcdjc0{cin_ready::end}j00{cin_ready::loop}Lc0{CONSOLE_STATUS}ddckd0m0mKd00m0DdcmKdMKcMKb0I0MkbMkcmkdmkeLb0{WORK_BUFFER}Lc0{CONSOLE_BUFFER}m0eddbmcdjc0{cout_ready::end_of_string}madDdcDebMabMacj00{cout_ready::loop}DecLc0{CONSOLE_STATUS}ddckd0m0mKd00g0DdcmKemKdMKcMKb0I0",
+    "consts": {
+        "CONSOLE_BUFFER": "taslib::DEVICE_BUFFERS+CONSOLE_DEVICE_NUMBER*taslib::DEVICE_BUFFER_SIZE",
+        "CONSOLE_DEVICE_NUMBER": "1",
+        "CONSOLE_STATUS": "taslib::DEVICE_STATUS+CONSOLE_DEVICE_NUMBER",
+        "INT_NUMBER_CIN_READY": "taslib::DEVICE_ZERO_TRIKE_READ_REQUEST+CONSOLE_DEVICE_NUMBER",
+        "INT_NUMBER_COUT_READY": "taslib::DEVICE_ZERO_TRIKE_WRITE_REQUEST+CONSOLE_DEVICE_NUMBER",
+        "WORK_BUFFER": "-364"
+    },
+    "dests": {
+        "busy": 16,
+        "cin_ready": 19,
+        "cin_ready::end": 39,
+        "cin_ready::loop": 28,
+        "cout_ready": 52,
+        "cout_ready::end": 77,
+        "cout_ready::end_of_string": 76,
+        "cout_ready::loop": 63,
+        "main": 0
+    },
+    "filename": "console_test",
+    "length": 91
+}

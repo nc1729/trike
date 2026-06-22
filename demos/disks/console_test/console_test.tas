@@ -1,0 +1,122 @@
+/*
+first declare constants
+*/
+
+// set some memory aside to work with
+.const WORK_BUFFER $0000MM
+
+// set up console related constants
+.const CONSOLE_DEVICE_NUMBER 1
+.const INT_NUMBER_CIN_READY taslib::DEVICE_ZERO_TRIKE_READ_REQUEST + CONSOLE_DEVICE_NUMBER;
+.const INT_NUMBER_COUT_READY taslib::DEVICE_ZERO_TRIKE_WRITE_REQUEST + CONSOLE_DEVICE_NUMBER;
+.const CONSOLE_BUFFER taslib::DEVICE_BUFFERS + CONSOLE_DEVICE_NUMBER * taslib::DEVICE_BUFFER_SIZE;
+.const CONSOLE_STATUS taslib::DEVICE_STATUS + CONSOLE_DEVICE_NUMBER;
+
+/*
+main loop
+set up interrupts, then busy wait for them to be triggered
+real work happens on interrupt
+*/
+main:
+    PRI 13;
+    // set cin interrupt - cin device sends this when it has sent data to trike
+    SET A, taslib::JUMP_TABLE_MID + (INT_NUMBER_CIN_READY * 2);
+    SET B, cin_ready;
+    SAVE B, A;
+    // set cout interrupt - cout device sends this when it is ready for more data from trike
+    SET A, taslib::JUMP_TABLE_MID + (INT_NUMBER_COUT_READY * 2);
+    SET B, cout_ready;
+    SAVE B, A;
+    PRI 0;
+
+busy:
+    // loop forever - all work handled by interrupts
+    // should probably replace this with sleep but probably need to iron out how that will work
+    JMP busy;
+
+
+/*
+interrupts
+both of these will have the same priority, so one can't override the other
+*/
+
+cin_ready:
+    /*
+    cin device has sent data - please do something with it!
+    for now, we copy it to the work buffer
+    */
+    PUSH B;
+    PUSH C;
+    PUSH DL;
+    SET B, CONSOLE_BUFFER;
+    SET C, WORK_BUFFER;
+
+    // loop through cin buffer until we find a zero
+    cin_ready::loop:
+        LOAD DL, B;
+        SAVE DL, C;
+        INC B;
+        INC C;
+        CPZ DL;
+        JMP.Z cin_ready::end
+        JMP cin_ready::loop
+
+    // set device flag so DeviceManager knows we're done reading
+    cin_ready::end:
+        SET C, CONSOLE_STATUS;
+        LOAD DL, C;
+        // set mid 3 trits in status tryte to TRIKE_READ_COMPLETE (13)
+        TMUL DL, $m0m;
+        TADD DL, $0m0;
+        SAVE DL, C;
+
+    POP DL;
+    POP C;
+    POP B;
+    
+    RFI;
+
+cout_ready:
+    /*
+    cout device wants data - please give it some!
+    copy contents of work buffer to cout device buffer
+    erase work buffer while we're at it...
+    */
+    PUSH B;
+    PUSH C;
+    PUSH DL;
+    PUSH EL;
+    SET B, WORK_BUFFER;
+    SET C, CONSOLE_BUFFER;
+    ZERO EL;
+
+    // loop through work buffer until we find a zero
+    cout_ready::loop:
+        LOAD DL, B;
+        CPZ DL;
+        JMP.Z cout_ready::end_of_string
+        INC DL; // shift all chars up 1, a -> b, b -> c, etc
+        SAVE DL, C;
+        SAVE EL, B; // zero out work buffer
+        INC B;
+        INC C;
+        JMP cout_ready::loop
+cout_ready::end_of_string:
+        // end the string with a zero
+        SAVE EL, C;
+
+    // set device flag so DeviceManager knows we're done writing
+    cout_ready::end:
+        SET C, CONSOLE_STATUS;
+        LOAD DL, C;
+        // set mid 3 trits in status tryte to TRIKE_WRITE_COMPLETE (7)
+        TMUL DL, $m0m;
+        TADD DL, $0g0;
+        SAVE DL, C;
+
+    POP EL;
+    POP DL;
+    POP C;
+    POP B;
+    
+    RFI;

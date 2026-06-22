@@ -1,0 +1,20 @@
+/*
+main.tas
+
+Entry point for program
+*/
+
+main:
+    CALL init::init;
+
+    // tell PPU we're ready for it to draw
+    PUSH BL;
+    LOAD BL, taslib::PPU_STATUS;
+    OR BL, $MME; // set trit 0 and 1 to +, leave other trits alone
+    SAVE BL, taslib::PPU_STATUS;
+    POP BL;
+
+    // all work is done by interrupts - just infinite loop here
+loop:
+    SLEEP;
+    JMP loop;

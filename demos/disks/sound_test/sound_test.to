@@ -1,0 +1,12 @@
+{
+    "asm": "La0{taslib::AUDIO_CHANNELS+9*CHANNEL_NO}LdaMbdlb00mmDbdMadlb0aKhDbdMadlb0ajaDbdMadlb0ajaDbdMadlb0ajaDbdLdalb000ADbdj00{end}",
+    "consts": {
+        "CHANNEL_NO": "0"
+    },
+    "dests": {
+        "end": 28,
+        "main": 0
+    },
+    "filename": "sound_test",
+    "length": 31
+}

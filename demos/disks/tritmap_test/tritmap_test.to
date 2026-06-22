@@ -1,0 +1,12 @@
+{
+    "asm": "Ld0{taslib::PPU_STATUS}dbdhb0mmkDbdLa0{taslib::JUMP_TABLE_MID+taslib::PPU_READY*2}Lb0{draw}Eba0FMmi0[taslib::PPU_READY]j00{loop}m0aLb0{taslib::TRITMAP}DabmaaMabCb0{taslib::TRITMAP+39366}jC0{fill_tritmap_loop}dbdib0MMGDbd0I0",
+    "consts": {},
+    "dests": {
+        "draw": 20,
+        "fill_tritmap_loop": 24,
+        "loop": 17,
+        "main": 0
+    },
+    "filename": "tritmap_test",
+    "length": 38
+}

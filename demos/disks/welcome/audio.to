@@ -1,0 +1,13 @@
+{
+    "asm": "kb000dm0BjD0{play_note::multiply_by_9}ab000imlbmlbMkmLm0{taslib::AUDIO_CHANNELS}bmbbMBMbmlb00mmDbmMamDcmMbmDdmbm000EbM0000lb000aDbmMKm0J0MkbLb0000000MkcLc0afK000MkdLd00dH000J00{play_note}MKdMKcMKb0J0MkbLb000d000MkcLc0aKh000MkdLd00dH000J00{play_note}MKdMKcMKb0J0MkbLb000e000MkcLc00hd000MkdLd0aHM000J00{play_note}MKdMKcMKb0J0",
+    "consts": {},
+    "dests": {
+        "play_A3_on_triangle": 71,
+        "play_A4_on_triangle": 52,
+        "play_A5_on_square": 33,
+        "play_note": 0,
+        "play_note::multiply_by_9": 8
+    },
+    "filename": "audio",
+    "length": 90
+}

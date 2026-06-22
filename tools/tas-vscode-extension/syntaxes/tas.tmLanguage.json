@@ -1,0 +1,71 @@
+{
+    "name": "Ternary assembly",
+    "patterns": [
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#line-comments"
+        },
+        {
+            "include": "#multi-line-comments"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#numbers"
+        },
+        {
+            "include": "#registers"
+        }
+    ],
+    "repository": {
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.tas",
+                    "match": "\\b(SHL|SHR|PUSH|POP|PEEK|INC|DEC|NEXT|PREV|CPZ|GSTK|SSTK|GPC|NOT|ZERO|SET|TADD|NOR|NAND|TOP|SAVE|SUBC|SUB|HALT|SLEEP|DEBUG|TJMP|PJP|RFI|BRK|PHF|PPF|ADD|ADC|CMP|LOAD|AND|OR|TMUL|GFL|SFL|PRI|CALL|RET)|(((JMP|JPH)\\.(?:NN|NP|NZ|N|Z|P|KNN|KNZ|KNP|CNN|CNZ|CNP|KN|KZ|KP|CN|CZ|CP))|(JMP\\b|JPH\\b))\\b"
+                }
+            ]
+        },
+        "line-comments": {
+            "name": "comment.line",
+            "begin": "//",
+            "end": "\n"
+        },
+        "multi-line-comments": {
+            "name": "comment.block",
+            "begin": "/\\*",
+            "end": "\\*/"
+        },
+        "strings": {
+            "name": "string.quoted.double.tas",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.tas",
+                    "match": "\\\\."
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.tas",
+                    "match": "\\b[0-9]+\\b|\\$[A-M0a-m]{3}\\b|\\$[A-M0a-m]{6}\\b"
+                }
+            ]
+        },
+        "registers": {
+            "patterns": [
+                {
+                    "name": "variable.parameter",
+                    "match": "\\b[ABCDEFGHIJKLM][H|L]?\\b"
+                }
+            ]
+        }
+    },
+    "scopeName": "source.tas"
+}

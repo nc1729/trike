@@ -1,0 +1,25 @@
+{
+  "name": "ternary-assembly",
+  "displayName": "trike",
+  "description": "Language support for trike's ternary assembly language",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.78.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "tas",
+      "aliases": ["Ternary assembly", "tas"],
+      "extensions": [".tas"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "tas",
+      "scopeName": "source.tas",
+      "path": "./syntaxes/tas.tmLanguage.json"
+    }]
+  }
+}

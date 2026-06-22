@@ -1,0 +1,12 @@
+{
+    "asm": "mkeMcdjc0{memcpy::end}debDecMabMacMAdj00{memcpy::loop}mKe0J0MkdLd0{taslib::JUMP_TABLE_MID}m0Bkb00mmabbbdbbDBEcdMKd0J0",
+    "consts": {},
+    "dests": {
+        "memcpy": 0,
+        "memcpy::end": 13,
+        "memcpy::loop": 1,
+        "setinterrupt": 15
+    },
+    "filename": "util",
+    "length": 28
+}

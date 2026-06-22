@@ -1,0 +1,21 @@
+setup_interrupts:
+    // write dummy_interrupt which does nothing to all jump table destinations
+    // this will make interrupts do nothing by default - user should overwrite these
+    // with their own interrupts
+    PUSH A;
+    PUSH B;
+    SET A, taslib::JUMP_TABLE_START;
+    SET B, dummy_interrupt;
+loop_start:
+    SAVE B, A;
+    NEXT A; // go to next address
+    CMP A, taslib::JUMP_TABLE_START + (729 * 2);
+    JMP.NZ loop_start;
+
+    POP B;
+    POP A;
+    RET;
+
+dummy_interrupt:
+    // return from interrupt immediately
+    RFI;

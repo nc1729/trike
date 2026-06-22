@@ -1,0 +1,74 @@
+/*
+audio.tas
+
+- Helper code for generating sounds
+*/
+
+/*
+    play_note
+
+    Play a single note on a given audio channel at a certain frequency and for a certain duration
+
+    Input args:
+        B - channel number (unsigned low 2 trits used)
+        C - frequency in Hz (unsigned low 9 trits - 0 is 19683 Hz)
+        D - timer (duration of sustained sound in milliseconds - unsigned low 9 trits)
+*/
+
+play_note:
+    // get low 2 trits of channel number
+    TMUL BL, $00d;
+    ZERO BH;
+    JMP.NN play_note::multiply_by_9;
+        ADD BL, 9;
+
+    // multiply by 9 to get channel offset
+    play_note::multiply_by_9:
+        SHL BL;
+        SHL BL;
+
+    // set M = channel status trytes
+    PUSH M;
+    SET M, taslib::AUDIO_CHANNELS;
+    ADC ML, BL;
+    ADC MH, BH;
+
+    // set volume tryte (+2) - 50% on both channels
+    NEXT M;
+    SET BL, $0mm;
+    SAVE BL, M;
+
+    // skip to frequency tryte (+3)
+    INC M;
+    SAVE CL, M;
+
+    // skip to sustain tryte (+5)
+    NEXT M;
+    SAVE DL, M;
+
+    // play sound (back to state tryte at +0)
+    ADC ML, -5;
+    ADC MH, 0;
+    SET BL, $00a;
+    SAVE BL, M;
+
+    POP M;
+
+    RET;
+
+
+play_A5_on_square:
+    // play an A5 (880Hz) note for 100ms on square channel
+    CALL play_note 0, 880, 100;
+    RET;
+
+play_A4_on_triangle:
+    // play an A4 (440Hz) note for 100ms on triangle channel
+    CALL play_note 4, 440, 100;
+    RET;
+
+play_A3_on_triangle:
+    // play an A3 (220Hz) for half a second on triangle channel
+    CALL play_note 5, 220, 500;
+    RET;
+    

@@ -1,0 +1,1 @@
+../../../build/release/tas fibonacci.tas --addr 00MMMM -o fibonacci.tri

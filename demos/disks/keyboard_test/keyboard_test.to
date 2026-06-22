@@ -1,0 +1,11 @@
+{
+    "asm": "0FmLa0{taslib::JUMP_TABLE_MID+taslib::DEVICE_ZERO_TRIKE_READ_REQUEST*2}Lb0{device_0_ready_for_input}Eba0F0j00{busy}MkcmkdmkeLc0{taslib::DEVICE_BUFFERS+54}ddcde0000000adeDd0000000Lc0{taslib::DEVICE_STATUS}ddckd0mmjDdcmKemKdMKc0I0",
+    "consts": {},
+    "dests": {
+        "busy": 9,
+        "device_0_ready_for_input": 12,
+        "main": 0
+    },
+    "filename": "keyboard_test",
+    "length": 37
+}

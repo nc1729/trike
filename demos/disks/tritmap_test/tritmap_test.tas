@@ -1,0 +1,40 @@
+main:
+    // set PPU mode to tritmap
+    SET D, taslib::PPU_STATUS;
+    LOAD BL, D;
+    AND BL, $mmk; // set trit 0 to -, leave other trits alone
+    SAVE BL, D;
+
+    // set PPU interrupt to draw call
+    SET A, taslib::JUMP_TABLE_MID + (taslib::PPU_READY * 2);
+    SET B, draw;
+    SAVE B, A;
+
+    // set priority to lowest so interrupts work
+    PRI -13;
+
+    // trigger interrupt by hand the first time (with priority zero)
+    BRK taslib::PPU_READY;
+
+    // busy loop forever
+loop:
+    JMP loop;
+
+
+draw:
+    // draw all pixels on screen
+    ZERO AL;
+    SET B, taslib::TRITMAP;
+fill_tritmap_loop:
+    SAVE AL, B;
+    INC AL;
+    INC B;
+    CMP B, taslib::TRITMAP + (243 * 162); // end of tritmap
+    JMP.NZ fill_tritmap_loop
+
+    // tell PPU we're ready for it to draw
+    LOAD BL, D;
+    OR BL, $MMG; // set trit 1 to +, leave other trits alone
+    SAVE BL, D;
+
+    RFI;

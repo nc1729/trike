@@ -1,0 +1,43 @@
+.const CHANNEL_NO 0
+
+main:
+    /*
+    play a single note from channel 0, then infinite loop
+    */
+    SET A, taslib::AUDIO_CHANNELS + 9 * CHANNEL_NO;
+    SET D, A;
+
+    // first set volume - 50% on left channel
+    NEXT D;
+    SET BL, $0mm;
+    SAVE BL, D;
+
+    // then set frequency - 440Hz (for an A4 note)
+    INC D;
+    SET BL, 440;
+    SAVE BL, D;
+
+    // then set attack timer - 1000 milliseconds
+    INC D;
+    SET BL, 1000;
+    SAVE BL, D;
+
+    // then set sustain timer - 1000 milliseconds
+    INC D;
+    SET BL, 1000;
+    SAVE BL, D;
+
+    // then set decay timer - 1000 milliseconds
+    INC D;
+    SET BL, 1000;
+    SAVE BL, D;
+
+    // now return to status tryte - set channel to LOOP
+    SET D, A;
+    SET BL, $00A;
+    SAVE BL, D;
+
+    // note will now start playing forever
+    // infinite loop here
+end:
+    JMP end;

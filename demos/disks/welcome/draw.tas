@@ -1,0 +1,181 @@
+/*
+draw.tas
+
+PPU interrupt - this should draw demo to the screen, and run game update code
+Runs once per frame
+*/
+
+draw:
+    CALL logic::logic;
+
+    CALL draw_ball;
+    CALL draw_paddle;
+
+    CALL scroll_background;
+
+    // tell PPU we're ready for it to draw
+    PUSH BL;
+    LOAD BL, taslib::PPU_STATUS;
+    OR BL, $MME; // set trit 0 and 1 to +, leave other trits alone
+    SAVE BL, taslib::PPU_STATUS;
+    POP BL;
+
+    RFI;
+
+draw_ball:
+    PUSH BL;
+    PUSH CL;
+    PUSH D;
+    PUSH EL;
+
+    // get the ball's current position
+    LOAD BL, data::BALL_POS_X;
+    LOAD CL, data::BALL_POS_Y;
+
+    // write sprite data to sprite buffer
+    SET D, taslib::SPRITE_BUFFER + 9;
+
+    // first tryte - low 3 trits are format code, high 3 trits are palette number
+    // (which we're not using as our sprite is 1-trit, we write the colour here)
+    // low 3 trits = -1 - sprite is in "bichrome with zero transparent" format
+    SET EL, $00A;
+    SAVE EL, D;
+    INC D;
+
+    // next tryte is offset to sprite data in spritemap
+    SET EL, data::BALL_SPRITE_OFFSET;
+    SAVE EL, D;
+    INC D;
+
+    // next tryte is sprite size
+    // our sprite is 9x9, so set both mid 3 trits (size in x) and low 3 trits (size in y)
+    // to 9 (0 means 27, and if greater than 13, use unsigned, so 26 == A)
+    SET EL, $0ii;
+    SAVE EL, D;
+    INC D;
+
+    // next two trytes are positions x and y - copy our fetched positions
+    SAVE BL, D;
+    INC D;
+    SAVE CL, D;
+    INC D;
+
+    // next tryte is transform data
+    // high 3 trits are transformation code for built in transforms, use identity here (0)
+    // mid 3 trits are scale factor in x - set this to 1
+    // low 3 trits are scale factor in y - set this to 1
+    SET EL, $0aa;
+    SAVE EL, D;
+    INC D;
+
+    // next 3 trytes are colours - only really need to set the positive colour for our sprite,
+    // which is all pluses
+    // set the three colours anyway...
+    // negative colour 0 (transparent)
+    ZERO EL;
+    SAVE EL, D;
+    INC D;
+
+    // zero colour 0 (transparent)
+    ZERO EL;
+    SAVE EL, D;
+    INC D;
+
+    SET EL, data::BALL_COLOUR;
+    SAVE EL, D;
+    INC D;
+
+    // done!!
+
+    POP EL;
+    POP D;
+    POP CL;
+    POP BL;
+
+    RET;
+
+draw_paddle:
+    PUSH BL;
+    PUSH CL;
+    PUSH D;
+    PUSH EL;
+
+    // get the paddle's current position
+    LOAD BL, data::PADDLE_POS_X;
+    LOAD CL, data::PADDLE_POS_Y;
+
+    // write sprite data to sprite buffer
+    SET D, taslib::SPRITE_BUFFER;
+
+    // first tryte - low 3 trits are format code, high 3 trits are palette number
+    // (which we're not using as our sprite is 1-trit, we write the colour here)
+    // low 3 trits = -1 - sprite is in "bichrome with zero transparent" format
+    SET EL, $00A;
+    SAVE EL, D;
+    INC D;
+
+    // next tryte is offset to sprite data in spritemap
+    SET EL, data::PADDLE_SPRITE_OFFSET;
+    SAVE EL, D;
+    INC D;
+
+    // next tryte is sprite size
+    // our sprite is 9x9, so set both mid 3 trits (size in x) and low 3 trits (size in y)
+    // to 9 (0 means 27, and if greater than 13, use unsigned, so 26 == A)
+    SET EL, $0ii;
+    SAVE EL, D;
+    INC D;
+
+    // next two trytes are positions x and y - copy our fetched positions
+    SAVE BL, D;
+    INC D;
+    SAVE CL, D;
+    INC D;
+
+    // next tryte is transform data
+    // high 3 trits are transformation code for built in transforms, use identity here (0)
+    // mid 3 trits are scale factor in x - set this to 3
+    // low 3 trits are scale factor in y - set this to 1
+    SET EL, $0ca;
+    SAVE EL, D;
+    INC D;
+
+    // next 3 trytes are colours - only really need to set the positive colour for our sprite,
+    // which is all pluses
+    // set the three colours anyway...
+    // negative colour 0 (transparent)
+    ZERO EL;
+    SAVE EL, D;
+    INC D;
+
+    // zero colour 0 (transparent)
+    ZERO EL;
+    SAVE EL, D;
+    INC D;
+
+    SET EL, data::PADDLE_COLOUR;
+    SAVE EL, D;
+    INC D;
+
+    // done!!
+
+    POP EL;
+    POP D;
+    POP CL;
+    POP BL;
+
+    RET;
+
+scroll_background:
+    PUSH BL;
+    LOAD BL, taslib::TILE_LAYER_0_OFFSET_X;
+    CMP BL, 81;
+    JMP.N scroll_background::increment;
+        SET BL, -1; // BL > 81
+scroll_background::increment:
+    INC BL;
+    SAVE BL, taslib::TILE_LAYER_0_OFFSET_X;
+    SAVE BL, taslib::TILE_LAYER_0_OFFSET_Y;
+    POP BL;
+
+    RET;

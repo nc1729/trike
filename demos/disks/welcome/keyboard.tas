@@ -1,0 +1,37 @@
+/*
+keyboard.tas
+
+Keyboard interrupt here - when keyboard device sends interrupt, set flag accordingly
+*/
+
+.const KEY_A_OFFSET 54
+.const KEY_D_OFFSET 57
+.const KEYBOARD_BUFFER taslib::DEVICE_BUFFERS;
+.const KEYBOARD_STATUS taslib::DEVICE_STATUS;
+
+key_pressed:
+
+    PUSH C;
+    PUSH DL;
+
+    // copy keyboard buffer trytes to game data
+    // game logic can do something with them
+    was_a_button_pressed:
+        LOAD DL, KEYBOARD_BUFFER + KEY_A_OFFSET;
+        SAVE DL, data::A_PRESSED;
+
+    was_d_button_pressed:
+        LOAD DL, KEYBOARD_BUFFER + KEY_D_OFFSET;
+        SAVE DL, data::D_PRESSED;
+
+    SET C, KEYBOARD_STATUS;
+    LOAD DL, C;
+    // set mid 3 trits in status tryte to TRIKE_READ_COMPLETE (13)
+    TMUL DL, $m0m;
+    TADD DL, $0m0;
+    SAVE DL, C;
+
+    POP DL;
+    POP C;
+
+    RFI;

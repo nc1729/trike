@@ -1,0 +1,38 @@
+main:
+    // zero out some registers
+    ZERO A; ZERO B; ZERO C;
+    
+    // set up dummy interrupts
+    CALL interrupts::setup_interrupts;
+
+    // check whether disk 0 is connected - fetch disk status flags
+    LOAD BL, taslib::DISK_INFO;
+    // trit 0 is connected status
+    TMUL BL, $00a;
+    JMP.P disk_connected
+    // if we get here, disk wasn't connected...stop
+    HALT;
+
+disk_connected:
+    // load first page from disk (should contain startup code)
+    ZERO CL;
+    SAVE CL, taslib::DISK_PAGE;
+    // to make a read request on disk 0, write +1 to RW_REQ_FLAG (trit 0 in disk control)
+    LOAD BL, taslib::DISK_CONTROL;
+    OR BL, $MMK // --- --- --+ ; OR(x, y) = MAX(x, y), so - leaves other trits unchanged
+    SAVE BL, taslib::DISK_CONTROL;
+    // busy wait for disk read to be complete - this is when trit 0 has been set back to 0
+disk_read_loop:
+    LOAD BL, taslib::DISK_CONTROL;
+    TMUL BL, $00a;
+    JMP.NZ disk_read_loop
+
+    // if we make it here, disk read finished successfully
+    // copy the contents of the disk buffer (without its header) to the start of main memory
+    CALL util::memcpy taslib::DISK_BUFFER + 729, taslib::WORK_RAM, 59049 - 729
+
+    // set priority to 0 so that interrupts can happen
+    PRI 0;
+
+    // jump to start of main memory, carry on from there
+    JMP taslib::WORK_RAM;

@@ -1,0 +1,43 @@
+{
+    "asm": "amidmlmmmmmmmmmmmmmmmdmlamimmmmmmmmmmmmmmmmmmmmmmmmmmmmmm000mmmmmm000mmmmmm000mmm000mmm000000mmm000000mmm000mmm000mmmmmm000mmmmmm000mmm",
+    "consts": {
+        "A_PRESSED": "-356",
+        "BACKGROUND_COLOUR": "162",
+        "BALL_COLOUR": "-729",
+        "BALL_INIT_POS_X": "72",
+        "BALL_INIT_POS_Y": "123",
+        "BALL_INIT_VEC_X": "1",
+        "BALL_INIT_VEC_Y": "-1",
+        "BALL_POS_X": "-364",
+        "BALL_POS_Y": "-363",
+        "BALL_SPRITEMAP_DATA": "taslib::SPRITEMAP",
+        "BALL_SPRITE_OFFSET": "-9841",
+        "BALL_VEC_X": "-362",
+        "BALL_VEC_Y": "-361",
+        "BLOCK_COLOUR": "-1809",
+        "BLOCK_LENGTH": "27",
+        "D_PRESSED": "-355",
+        "PADDLE_COLOUR": "-1",
+        "PADDLE_INIT_POS_X": "108",
+        "PADDLE_INIT_POS_Y": "153",
+        "PADDLE_INIT_VEC_X": "0",
+        "PADDLE_INIT_VEC_Y": "0",
+        "PADDLE_LENGTH": "27",
+        "PADDLE_POS_X": "-360",
+        "PADDLE_POS_Y": "-359",
+        "PADDLE_SCALE_X": "3",
+        "PADDLE_SCALE_Y": "1",
+        "PADDLE_SPRITEMAP_DATA": "taslib::SPRITEMAP+9",
+        "PADDLE_SPRITE_OFFSET": "data::BALL_SPRITE_OFFSET+9",
+        "PADDLE_VEC_X": "-358",
+        "PADDLE_VEC_Y": "-357",
+        "RNG_SEED": "-354"
+    },
+    "dests": {
+        "background_tile": 18,
+        "ball_sprite": 0,
+        "paddle_sprite": 9
+    },
+    "filename": "data",
+    "length": 45
+}
