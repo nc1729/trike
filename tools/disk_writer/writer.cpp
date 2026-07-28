@@ -172,7 +172,7 @@ std::string write_disk_header(int disk_size, std::string const& disk_name)
     std::string disk_name_trytes;
     for (int i = 0; i < 63; ++i)
     {
-        if (i + 1 > disk_name.size() || i == 62)
+        if ((i + 1) > static_cast<int>(disk_name.size()) || i == 62)
         {
             disk_name_trytes += "000";
         }
@@ -266,8 +266,7 @@ bool output_disk(std::string const& disk_name,
     }
 
     // write pages to disk file
-    int number_of_files = input_files.size();
-    int pages_written = 0;
+    size_t pages_written = 0;
     for (int page_number = 0; page_number < 19683; ++page_number)
     {
         if (pages_written == pages.size()) break;

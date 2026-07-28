@@ -23,7 +23,7 @@ namespace tas
 {
 
 bool assemble_files(std::vector<std::string> const& input_filenames,
-    int start_address, std::vector<TASObjectFile>& obj_files)
+    std::vector<TASObjectFile>& obj_files)
 {
     // assemble files in turn
     for (auto const& input_filename : input_filenames)
@@ -243,7 +243,7 @@ int tas(std::vector<std::string> const& input_filenames,
 
     // assemble files in turn, and output .to files
     std::vector<TASObjectFile> obj_files;
-    bool success = assemble_files(input_filenames, start_address, obj_files);
+    bool success = assemble_files(input_filenames, obj_files);
     if (!success)
     {
         return 1;
@@ -269,20 +269,7 @@ int tas(std::vector<std::string> const& input_filenames,
     }
 
     // remove taslib from the object files, we don't need it anymore
-    // order may have been changed by linker, so iterate through
-    bool taslib_found = false;
-    for (int i = 0; i < obj_files.size(); ++i)
-    {
-        if (taslib_found)
-        {
-            obj_files[i - 1] = obj_files[i];
-        }
-        else
-        {
-            taslib_found = (obj_files[i].filename == "taslib");
-        }
-    }
-    obj_files.pop_back();
+    std::erase_if(obj_files, [](TASObjectFile& obj) { return obj.filename == "taslib";});
 
     // just combine the assembly strings together
     // linker has sorted obj files into correct order

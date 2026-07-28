@@ -11,6 +11,13 @@
 #include <cassert>
 #include <string>
 
+// Werror=unused_parameter complains with asserts in release builds, use mighty macro magic
+#ifdef NDEBUG
+#define ASSERT(x) do { (void)sizeof(x);} while (0)
+#else
+#define ASSERT(x) assert(x)
+#endif
+
 int main()
 {
     // write a small program to be loaded at $000000
@@ -94,7 +101,7 @@ int main()
     code_offset += 3;
 
     test_code += "console_in::loop:\n";
-    int cin_loop_addr = code_offset;
+    //int cin_loop_addr = code_offset;
 
     // loop through console buffer until we find a zero
     test_code += "LOAD DL, B;";
@@ -157,7 +164,7 @@ int main()
     code_offset += 1;
 
     test_code += "console_out::loop:\n";
-    int cout_loop_addr = code_offset;
+    //int cout_loop_addr = code_offset;
 
     // loop through work buffer until we find a zero
     test_code += "LOAD DL, B;";
@@ -220,7 +227,7 @@ int main()
     trike.load_program(prog, 0);
     trike.turn_on(0, true);
 
-    assert(trike.debugger.get_PC() == 0);
+    ASSERT(trike.debugger.get_PC() == 0);
 
     // set some breakpoints
     trike.debugger.add_breakpoint(loop_addr);
@@ -230,73 +237,73 @@ int main()
     // step until we get to the loop breakpoint...
     bool breakpoint_hit = false;
     trike.debugger.start_loop(1'000'000, breakpoint_hit);
-    assert(breakpoint_hit);
-    assert(trike.debugger.get_PC() == loop_addr);
+    ASSERT(breakpoint_hit);
+    ASSERT(trike.debugger.get_PC() == loop_addr);
     // check interrupts were added to jump table successfully
     int cin_jtable_offset = constants::Addr::JUMP_TABLE_MID + 2 * ((27*-10) - 12);
     int cout_jtable_offset = constants::Addr::JUMP_TABLE_MID + 2 * ((27*-11) - 12);
 
     // jump table should point to our interrupt handlers
     std::array<t9, 2> cin_addr_trytes = util::int_to_trytes(cin_interrupt_addr);
-    assert(trike.debugger.memory()[cin_jtable_offset] == cin_addr_trytes[0]);
-    assert(trike.debugger.memory()[cin_jtable_offset + 1] == cin_addr_trytes[1]);
+    ASSERT(trike.debugger.memory()[cin_jtable_offset] == cin_addr_trytes[0]);
+    ASSERT(trike.debugger.memory()[cin_jtable_offset + 1] == cin_addr_trytes[1]);
 
     std::array<t9, 2> cout_addr_trytes = util::int_to_trytes(cout_interrupt_addr);
-    assert(trike.debugger.memory()[cout_jtable_offset] == cout_addr_trytes[0]);
-    assert(trike.debugger.memory()[cout_jtable_offset + 1] == cout_addr_trytes[1]);
+    ASSERT(trike.debugger.memory()[cout_jtable_offset] == cout_addr_trytes[0]);
+    ASSERT(trike.debugger.memory()[cout_jtable_offset + 1] == cout_addr_trytes[1]);
 
     // and priority should be 0
     // our device interrupts have a default priority of 6
-    assert(trike.debugger.get_priority() == 0);
+    ASSERT(trike.debugger.get_priority() == 0);
 
     // add input to console and change device status
     console.write_input_to_buffer("abcdef");
     console.send_read_request();
-    assert(console.get_status() == constants::Device::Status::TRIKE_READ_REQ);
+    ASSERT(console.get_status() == constants::Device::Status::TRIKE_READ_REQ);
 
     // after enough ticks have passed, trike's DeviceManager should have ticked
     // and sent an interrupt to trike's CPU
     trike.debugger.disable_breakpoint(loop_addr);
     trike.debugger.start_loop(1'000'000, breakpoint_hit);
     // we should now be at the start of cin interrupt
-    assert(breakpoint_hit);
-    assert(trike.debugger.get_PC() == cin_interrupt_addr);
+    ASSERT(breakpoint_hit);
+    ASSERT(trike.debugger.get_PC() == cin_interrupt_addr);
 
     // keep ticking - we should get back to the loop
     trike.debugger.enable_breakpoint(loop_addr);
     trike.debugger.start_loop(1'000'000, breakpoint_hit);
-    assert(breakpoint_hit);
-    assert(trike.debugger.get_PC() == loop_addr);
+    ASSERT(breakpoint_hit);
+    ASSERT(trike.debugger.get_PC() == loop_addr);
 
     // now we need to wait a little longer - DeviceManager should then pick up
     // "TRIKE_READ_COMPLETE" status in device status tryte (after a certain amount of ticks) and our console's
     // status should have updated to match
     trike.debugger.disable_breakpoint(loop_addr);
     trike.debugger.start_loop(1'000'000, breakpoint_hit);
-    assert(breakpoint_hit == false);
-    assert(console.get_status() == constants::Device::Status::TRIKE_READ_COMPLETE);
+    ASSERT(breakpoint_hit == false);
+    ASSERT(console.get_status() == constants::Device::Status::TRIKE_READ_COMPLETE);
 
     // now try "output"
     std::string output;
     console.send_write_request();
     trike.debugger.start_loop(1'000'000, breakpoint_hit);
     // should now be at start of cout interrupt
-    assert(breakpoint_hit);
-    assert(trike.debugger.get_PC() == cout_interrupt_addr);
+    ASSERT(breakpoint_hit);
+    ASSERT(trike.debugger.get_PC() == cout_interrupt_addr);
 
     // keep ticking - we should get back to the loop
     trike.debugger.enable_breakpoint(loop_addr);
     trike.debugger.start_loop(1'000'000, breakpoint_hit);
-    assert(breakpoint_hit);
-    assert(trike.debugger.get_PC() == loop_addr);
+    ASSERT(breakpoint_hit);
+    ASSERT(trike.debugger.get_PC() == loop_addr);
 
     // now we need to wait a little longer - DeviceManager should then pick up
     // "TRIKE_WRITE_COMPLETE" status in device status tryte, and our console's
     // status should have updated to match
     trike.debugger.disable_breakpoint(loop_addr);
     trike.debugger.start_loop(1'000'000, breakpoint_hit);
-    assert(console.get_status() == constants::Device::Status::TRIKE_WRITE_COMPLETE);
+    ASSERT(console.get_status() == constants::Device::Status::TRIKE_WRITE_COMPLETE);
     console.read_output_from_buffer(output);
-    assert(output == "bcdefg");
+    ASSERT(output == "bcdefg");
 
 }

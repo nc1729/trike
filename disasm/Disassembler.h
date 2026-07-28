@@ -26,12 +26,13 @@ public:
     std::string print();
 
 private:
+    t9* m_start = nullptr;
+    int m_size = 0;
     Address m_start_addr;
-    //std::vector<t9> m_input_trytes;
+    
     int m_index = 0;
     int m_prev_index = 0;
-    int m_size = 0;
-    t9* m_start = nullptr;
+    
     t9 m_opcode;
 
     std::vector<Instr> m_output;

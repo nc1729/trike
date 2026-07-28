@@ -107,9 +107,10 @@ std::vector<t9> Debugger::read_from_addr(int addr, int number)
 
 void Debugger::write_to_addr(int addr, std::vector<t9> const& trytes)
 {
-    for (int i = 0; i < trytes.size(); ++i)
+    for (t9 const& t : trytes)
     {
-        m_memory[addr + i] = trytes[i];
+        m_memory[addr] = t;
+        ++addr;
     }
 }
 

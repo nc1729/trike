@@ -19,6 +19,15 @@ else()
 include_directories("web/include")
 endif()
 
+# compiler options
+if (MSVC)
+    # warning level 4
+    add_compile_options(/W4)
+else()
+    # additional warnings
+    add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+endif()
+
 # common - common helper code for all targets
 add_library(common STATIC)
 target_include_directories(common PUBLIC "${CMAKE_SOURCE_DIR}")

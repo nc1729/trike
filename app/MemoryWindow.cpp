@@ -131,7 +131,7 @@ void MemoryWindow::draw()
     bool new_item_selected = false;
     if (ImGui::BeginCombo("", m_shortcut_combo_items[m_shortcut_combo_index].c_str()))
     {
-        for (int n = 0; n < m_shortcut_combo_items.size(); ++n)
+        for (size_t n = 0; n < m_shortcut_combo_items.size(); ++n)
         {
             bool const is_selected = (m_shortcut_combo_index == n);
             if (ImGui::Selectable(m_shortcut_combo_items[n].c_str(), is_selected))
@@ -277,7 +277,7 @@ void MemoryWindow::draw()
     ImGui::PushID("MemoryViewer::EditTypeCombo");
     if (ImGui::BeginCombo("", m_edit_addr_combo_items[m_edit_addr_combo_index].c_str()))
     {
-        for (int n = 0; n < m_edit_addr_combo_items.size(); ++n)
+        for (size_t n = 0; n < m_edit_addr_combo_items.size(); ++n)
         {
             bool const is_selected = (m_edit_addr_combo_index == n);
             if (ImGui::Selectable(m_edit_addr_combo_items[n].c_str(), is_selected))
@@ -327,32 +327,6 @@ void MemoryWindow::draw()
         }
     }
 
-    /*
-    ImGui::PushID("MemoryViewer::JumpToCombo");
-    bool new_item_selected = false;
-    if (ImGui::BeginCombo("", m_shortcut_combo_items[m_shortcut_combo_index].c_str()))
-    {
-        for (int n = 0; n < m_shortcut_combo_items.size(); ++n)
-        {
-            bool const is_selected = (m_shortcut_combo_index == n);
-            if (ImGui::Selectable(m_shortcut_combo_items[n].c_str(), is_selected))
-            {
-                new_item_selected = true;
-                m_shortcut_combo_index = n;
-            }
-
-            if (is_selected)
-            {
-                ImGui::SetItemDefaultFocus();
-            }
-        }
-
-        ImGui::EndCombo();
-    }
-    ImGui::PopID();
-    */
-
-
     ImGui::End();
 }
 
@@ -361,7 +335,7 @@ void MemoryWindow::edit_tryte()
     ImGui::Text("New value:");
     std::string current_val_str = m_app.trike.debugger.memory()[m_edited_addr].get_str();
     ImGui::PushID("MemoryViewer::EditAsTryteInputText");
-    bool current_val_changed = ImGui::InputTextWithHint("", current_val_str.c_str(), m_edit_tryte_buf, 4, ImGuiInputTextFlags_EnterReturnsTrue);
+    ImGui::InputTextWithHint("", current_val_str.c_str(), m_edit_tryte_buf, 4, ImGuiInputTextFlags_EnterReturnsTrue);
     ImGui::PopID();
     if (ImGui::Button("Set value"))
     {
@@ -382,7 +356,7 @@ void MemoryWindow::edit_addr()
     std::string current_val_str_high = m_app.trike.debugger.memory()[m_edited_addr + 1].get_str();
     std::string current_val_str = current_val_str_high + current_val_str_low;
     ImGui::PushID("MemoryViewer::EditAsAddrInputText");
-    bool current_val_changed = ImGui::InputTextWithHint("", current_val_str.c_str(), m_edit_addr_buf, 7, ImGuiInputTextFlags_EnterReturnsTrue);
+    ImGui::InputTextWithHint("", current_val_str.c_str(), m_edit_addr_buf, 7, ImGuiInputTextFlags_EnterReturnsTrue);
     ImGui::PopID();
     if (ImGui::Button("Set value"))
     {
@@ -400,7 +374,6 @@ void MemoryWindow::edit_addr()
 void MemoryWindow::edit_short_int()
 {
     ImGui::Text("New value:");
-    int current_val = m_app.trike.debugger.memory()[m_edited_addr].get_value();
     ImGui::PushID("MemoryViewer::EditAsShortIntInputInt");
     ImGui::InputInt("", &m_edit_short_int_val, 1, 729);
     ImGui::PopID();
@@ -416,8 +389,6 @@ void MemoryWindow::edit_short_int()
 void MemoryWindow::edit_long_int()
 {
     ImGui::Text("New value:");
-    int current_val = util::trytes_to_int(m_app.trike.debugger.memory()[m_edited_addr],
-        m_app.trike.debugger.memory()[m_edited_addr + 1]);
     ImGui::PushID("MemoryViewer::EditAsLongIntInputInt");
     ImGui::InputInt("", &m_edit_long_int_val, 1, 729);
     ImGui::PopID();

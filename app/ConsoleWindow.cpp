@@ -59,7 +59,7 @@ void ConsoleWindow::draw()
         // stick it on the queue
         m_console_input.push(m_cin_text_box_buffer);
         // clear the input text buffer
-        for (int i = 0; i < m_cin_text_box_buffer_size; ++i)
+        for (size_t i = 0; i < m_cin_text_box_buffer_size; ++i)
         {
             m_cin_text_box_buffer[i] = '\0';
         }
@@ -95,13 +95,13 @@ void ConsoleWindow::copy_trike_output_to_text_buffers()
     {
         // we have to rearrange everything
         // copy the textbox buffer to the start of the main buffer
-        for (int i = 0; i < m_cout_text_box_buffer_size; ++i)
+        for (size_t i = 0; i < m_cout_text_box_buffer_size; ++i)
         {
             m_output_buffer[i] = m_cout_text_box_buffer[i];
         }
 
         // then append the new output
-        for (int i = 0; i < m_console_output.length(); ++i)
+        for (size_t i = 0; i < m_console_output.length(); ++i)
         {
             m_output_buffer[m_cout_text_box_buffer_size + i] = m_console_output[i];
         }
@@ -113,7 +113,7 @@ void ConsoleWindow::copy_trike_output_to_text_buffers()
     else
     {
         // append new output to main buffer
-        for (int i = 0; i < m_console_output.length(); ++i)
+        for (size_t i = 0; i < m_console_output.length(); ++i)
         {
             m_output_buffer[m_output_buffer_index + i] = m_console_output[i];
         }

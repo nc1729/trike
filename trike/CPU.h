@@ -109,10 +109,10 @@ private:
     t9 m_opcode;
 
     // special register ops
-    int get_sign_flag() const { return SIGN_FLAG; } const
-    int get_carry_flag() const { return CARRY_FLAG; } const
-    int get_stack_flag() const { return STACK_FLAG; } const
-    int get_priority() const { return PRIORITY; } const
+    int get_sign_flag() const { return SIGN_FLAG; }
+    int get_carry_flag() const { return CARRY_FLAG; }
+    int get_stack_flag() const { return STACK_FLAG; }
+    int get_priority() const { return PRIORITY; }
     void set_sign_flag(int val) { SIGN_FLAG = val; }
     void set_carry_flag(int val) { CARRY_FLAG = val; }
     void set_stack_flag(int val) { STACK_FLAG = val; }

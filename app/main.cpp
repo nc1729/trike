@@ -17,27 +17,6 @@
 #include <fstream>
 #include <string>
 
-// global state to pass between SDL calls (temp, rethink this)
-struct AppState
-{
-    float rect_x = 200.0f;
-    float rect_y = 200.0f;
-    SDL_Window* window = nullptr;
-    SDL_Renderer* renderer = nullptr;
-    SDL_Texture* trike_texture = nullptr;
-    SDL_Surface* trike_surface = nullptr;
-
-    std::vector<uint32_t> blue_screen{constants::PPU::SCREEN_PIXEL_HEIGHT * constants::PPU::SCREEN_PIXEL_WIDTH, 0xffff0000};
-
-    bool show_demo_window = true;
-    bool show_trike_window = true;
-
-    trike::Computer* trike;
-    trike::Disk* disk;
-    std::string disk_err;
-    std::string ROM_err;
-};
-
 SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
 {
     /*
@@ -53,6 +32,11 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
         SDL_Log("Couldn't initialise SDL: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
+
+    // we don't take any console args for now
+    // to appease Werror=unused_parameter, do nullops on these
+    (void)argc;
+    (void)argv;
 
     /*
     setup Dear ImGui
@@ -174,5 +158,10 @@ void SDL_AppQuit(void* appstate, SDL_AppResult result)
             SDL_DestroyTexture(app->trike_texture);
             delete app;
         }
+    }
+
+    if (result == SDL_APP_FAILURE)
+    {
+        std::cerr << SDL_GetError() << '\n';
     }
 }

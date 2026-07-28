@@ -67,7 +67,7 @@ FileNode* Parser::parse_file()
     bool in_file = true;
     while (in_file)
     {
-        int64_t current_index = m_index;
+        size_t current_index = m_index;
 
         // check for end of file
         Token const* next = next_token();
@@ -134,7 +134,7 @@ FileNode* Parser::parse_file()
 ConstNode* Parser::parse_const()
 {
     // const := KEYWORD_CONST LABEL value
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
     Node* parent = m_current;
 
     Token const* keyword = next_token();
@@ -188,7 +188,7 @@ ConstNode* Parser::parse_const()
 InstrNode* Parser::parse_instr()
 {
     // instr := INSTR (short_reg|long_reg|value|jump_placeholder)* STATEMENT_END|NEWLINE
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
     Node* parent = m_current;
 
     Token const* instr = next_token();
@@ -267,7 +267,7 @@ InstrNode* Parser::parse_instr()
 MacroNode* Parser::parse_macro()
 {
     // macro := MACRO (short_reg|long_reg|value|jump_placeholder)* STATEMENT_END|NEWLINE
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
     Node* parent = m_current;
 
     Token const* macro = next_token();
@@ -362,7 +362,7 @@ Node* Parser::parse_value(bool binary_parse)
 ParenNode* Parser::parse_paren()
 {
     // paren := PAREN_START value PAREN_END
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
     Node* parent = m_current;
 
     Token const* paren_start = next_token();
@@ -426,7 +426,7 @@ ParenNode* Parser::parse_paren()
 
 BinaryNode* Parser::parse_binary()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
     Node* parent = m_current;
 
     // make placeholder binary node to act as parent
@@ -513,7 +513,7 @@ BinaryNode* Parser::parse_binary()
 
 UnaryNode* Parser::parse_unary()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* op = next_token();
     if (!op)
@@ -553,7 +553,7 @@ UnaryNode* Parser::parse_unary()
 
 ValNode* Parser::parse_short()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::SHORT_SEP)
@@ -571,7 +571,7 @@ ValNode* Parser::parse_short()
 
 ValNode* Parser::parse_long()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::LONG_SEP)
@@ -589,7 +589,7 @@ ValNode* Parser::parse_long()
 
 ValNode* Parser::parse_int()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::INTEGER)
@@ -607,7 +607,7 @@ ValNode* Parser::parse_int()
 
 ShortRegNode* Parser::parse_short_reg()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::SHORT_REG)
@@ -630,7 +630,7 @@ ShortRegNode* Parser::parse_short_reg()
 
 LongRegNode* Parser::parse_long_reg()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::LONG_REG)
@@ -649,7 +649,7 @@ LongRegNode* Parser::parse_long_reg()
 
 LabelNode* Parser::parse_label()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::LABEL)
@@ -667,7 +667,7 @@ LabelNode* Parser::parse_label()
 DestNode* Parser::parse_dest()
 {
     // dest := JUMP_LABEL
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
     Node* parent = m_current;
 
     Token const* jlabel = next_token();
@@ -686,7 +686,7 @@ DestNode* Parser::parse_dest()
 
 StringNode* Parser::parse_string()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::STRING)
@@ -703,7 +703,7 @@ StringNode* Parser::parse_string()
 
 ValNode* Parser::parse_char()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::CHAR)
@@ -721,7 +721,7 @@ ValNode* Parser::parse_char()
 
 JumpPlaceholderNode* Parser::parse_jump_placeholder()
 {
-    int64_t current_index = m_index;
+    size_t current_index = m_index;
 
     Token const* next = next_token();
     if (!next || next->type != TokenType::ASTERISK)
@@ -895,7 +895,7 @@ std::vector<InstrNode*> Parser::expand_macro_CALL(MacroNode* macro)
     std::vector<Node*> nodes_to_remove_from_macro;
 
     std::vector<InstrNode*> out;
-    for (int64_t index = 0; index < number_of_args; ++index)
+    for (size_t index = 0; index < number_of_args; ++index)
     {
         // PUSH X
         InstrNode* push = new InstrNode(macro->parent, macro->line_number,
@@ -923,7 +923,7 @@ std::vector<InstrNode*> Parser::expand_macro_CALL(MacroNode* macro)
     nodes_to_remove_from_macro.push_back(func);
     out.push_back(jmp);
 
-    for (int64_t index = 0; index < number_of_args; ++index)
+    for (size_t index = 0; index < number_of_args; ++index)
     {
         // POP X - go backwards (if we PUSH B, PUSH C ... need to ... POP C, POP B)
         InstrNode* pop = new InstrNode(macro->parent, macro->line_number,

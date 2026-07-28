@@ -158,7 +158,7 @@ InstrNode::InstrNode(Node* parent, int64_t line_number, int64_t col_number, std:
             cond = str.substr(cond_mark + 1);
         }
     }
-    catch (std::out_of_range)
+    catch (std::out_of_range&)
     {
         throw TASError("Parser: unknown instruction", line_number, col_number);
     }
@@ -191,7 +191,7 @@ MacroNode::MacroNode(Node* parent, int64_t line_number, int64_t col_number, std:
     {
         macro_type = tas::macros.at(str);
     }
-    catch (std::out_of_range)
+    catch (std::out_of_range&)
     {
         throw TASError("Parser: unknown instruction", line_number, col_number);
     }

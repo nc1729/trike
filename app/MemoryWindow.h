@@ -24,7 +24,7 @@ private:
 
     std::vector<Address> m_shortcuts;
     std::vector<std::string> m_shortcut_combo_items;
-    int m_shortcut_combo_index = 0;
+    size_t m_shortcut_combo_index = 0;
 
     // address for editing
     // buffer for edited address input
@@ -32,7 +32,7 @@ private:
     // select address to edit - can choose what to write there with a combo box
     int m_edited_addr = constants::Addr::ROM_START;
     std::vector<std::string> m_edit_addr_combo_items;
-    int m_edit_addr_combo_index = 0;
+    size_t m_edit_addr_combo_index = 0;
 
     enum class EditType
     {
