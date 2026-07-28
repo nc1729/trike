@@ -96,6 +96,7 @@ void DiskManagerWindow::draw()
 void SDLCALL DiskManagerWindow::sdl_dialog_file_callback(void* app_ptr, const char* const* filelist, int filter)
 {
     App* app = static_cast<App*>(app_ptr);
+    (void)filter;
     if (!app) return;
 
     int disk_number = app->disk_number_to_load;

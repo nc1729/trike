@@ -58,14 +58,16 @@ std::string Linker::link_to_ternary()
 void Linker::sort_obj_files()
 {
     int main_index = -1;
-    for (int i = 0; i < m_obj_files.size(); ++i)
+    int index = 0;
+    for (TASObjectFile const& file : m_obj_files)
     {
-        TASObjectFile& file = m_obj_files[i];
         auto it = file.dests.find("main");
         if (it != file.dests.end())
         {
-            main_index = i;
+            main_index = index;
         }
+
+        ++index;
     }
 
     m_no_main_found = (main_index == -1);
@@ -142,10 +144,6 @@ void Linker::get_consts()
 
 void Linker::link_obj(TASObjectFile& obj_file)
 {
-    // fetch raw output from assembler
-    std::string const& raw_asm = obj_file.assembly;
-    std::string const& filename = obj_file.filename;
-
     std::string ternary;
     std::string label;
     int label_val = 0;
@@ -164,13 +162,13 @@ void Linker::link_obj(TASObjectFile& obj_file)
                 break;
             case ']':
                 in_short = false;
-                label_val = parse_label(label, filename);
+                label_val = parse_label(label, obj_file.filename);
                 ternary += t9(label_val).get_str();
                 label.clear();
                 break;
             case '}':
                 in_long = false;
-                label_val = parse_label(label, filename);
+                label_val = parse_label(label, obj_file.filename);
                 ternary += util::int_to_le_str(label_val);
                 label.clear();
                 break;

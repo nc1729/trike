@@ -159,7 +159,7 @@ void PPU::draw_tile(int layer, int row, int col, int palette_offset, int tilemap
     int tile_pos_y = PIXELS_PER_TILE * row;
     int pixel_offset_x = 0;
     int pixel_offset_y = 0;
-    bool zero_transparent = (layer != 0); // in layer 0, colour 0 in palette is valid colour, but it is not drawn in layers 1 and 2
+    
     // 27 trytes per tile (3 trits per pixel, 9x9 pixels)
     for (int tryte_index = 0; tryte_index < 27; ++tryte_index)
     {
@@ -478,7 +478,7 @@ void PPU::copy_sprite_temp(SpriteData const& sprite)
             // final check - is pixel onscreen and not transparent?
             // if both true, copy it to output framebuffer
             int pixel_offset = row_start + pixel_col;
-            bool pixel_onscreen = pixel_offset >= 0 && pixel_offset < m_output_framebuffer.size();
+            bool pixel_onscreen = pixel_offset >= 0 && pixel_offset < static_cast<int>(m_output_framebuffer.size());
             bool pixel_visible = (colour != 0x00000000);
 
             if (pixel_onscreen && pixel_visible)

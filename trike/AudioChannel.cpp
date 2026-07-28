@@ -382,6 +382,7 @@ double AudioChannel::waveform(double x)
 
 double AudioChannel::noise(double x)
 {
+    (void)x; // appease -Werror=unused_parameter
     // obviously not the highest quality randomness but it'll do
     return static_cast<double>(std::rand()) / static_cast<double>(RAND_MAX);
 }

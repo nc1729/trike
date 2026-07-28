@@ -931,9 +931,8 @@ void Assembler::assemble_PUSH(InstrNode* inode)
     }
     else if (arg_type == NodeType::LABEL)
     {
-        LabelNode* label = dynamic_cast<LabelNode*>(inode->children[0]);
         // unfortunately we can't determine at assembly time whether this label is a long or a short
-        // we must assume it's a long, but this is a waste of stack.
+        // we must assume it's a long, but this is potentially a waste of stack.
         assemble_one_long_arg_instr(inode, opcodes::PUSH_LONG);
     }
 }
@@ -1550,11 +1549,11 @@ void Assembler::arg_check(InstrNode* inode, std::vector<std::vector<NodeType>> c
             std::stringstream err_msg;
             err_msg << "Assembler: argument " << index + 1 << " of " << inode->instr_str;
             err_msg << " instruction must be ";
-            for (int i = 0; i < expected[index].size(); i++)
+            for (size_t i = 0; i < expected[index].size(); i++)
             {
                 NodeType ntype = expected[index][i];
                 err_msg << ntype;
-                if (i == expected[index].size() - 1)
+                if ((i + 1) == expected[index].size())
                 {
                     err_msg << " type";
                 }

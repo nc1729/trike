@@ -35,7 +35,7 @@ private:
 
     // internal Parser state
     // current position in token list
-    int64_t m_index = 0;
+    size_t m_index = 0;
     // get next token in token list and increment index
     Token const* next_token();
 

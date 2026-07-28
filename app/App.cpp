@@ -399,6 +399,7 @@ void App::set_window_aspect_ratio()
 void SDLCALL App::settings_file_SDL_callback(void* app_ptr, const char* const* filelist, int filter)
 {
     App* app = static_cast<App*>(app_ptr);
+    (void)filter; // appease Werror=unused_parameter
     if (!app) return;
 
     if (!filelist) return;
@@ -412,6 +413,7 @@ void SDLCALL App::settings_file_SDL_callback(void* app_ptr, const char* const* f
 void SDLCALL App::ROM_file_SDL_callback(void* app_ptr, const char* const* filelist, int filter)
 {
     App* app = static_cast<App*>(app_ptr);
+    (void)filter; // appease Werror=unused_parameter
     if (!app) return;
 
     if (!filelist) return;
@@ -445,6 +447,7 @@ void SDLCALL App::ROM_file_SDL_callback(void* app_ptr, const char* const* fileli
 void SDLCALL App::disk_file_SDL_callback(void* app_ptr, const char* const* filelist, int filter)
 {
     App* app = static_cast<App*>(app_ptr);
+    (void)filter; // appease Werror=unused_parameter
     if (!app) return;
 
     int disk_number = app->disk_number_to_load;

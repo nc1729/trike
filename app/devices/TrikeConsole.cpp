@@ -25,7 +25,7 @@ bool TrikeConsole::write_input_to_buffer(std::string_view input)
     // send input string to buffer
     for (int i = 0; i < constants::Device::BUF_SIZE; ++i)
     {
-        if (i < input.length())
+        if (i < static_cast<int>(input.length()))
         {
             m_buffer[i] = t9(static_cast<int64_t>(input[i]));
         }
