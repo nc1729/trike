@@ -82,6 +82,7 @@ void DiskManagerWindow::draw()
                 {
                     delete m_app.disks[disk_num];
                     m_app.disks[disk_num] = nullptr;
+                    m_app.settings.disk_paths[disk_num] = "";
                 }
             }
             ImGui::PopID();
@@ -116,11 +117,13 @@ void SDLCALL DiskManagerWindow::sdl_dialog_file_callback(void* app_ptr, const ch
 
             // make new disk
             app->disks[disk_number] = new trike::Disk(selected_disk_path);
+            app->settings.disk_paths[disk_number] = selected_disk_path;
         }
         catch(trike::DiskError const& e)
         {
             app->disk_err = std::string(e.what());
             app->disks[disk_number] = nullptr;
+            app->settings.disk_paths[disk_number] = "";
         }
     }
 }
