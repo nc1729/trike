@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "common/util.hpp"
+#define CLI11_HAS_CODECVT 0
 #include "lib/CLI11/CLI11.hpp"
 #include "disasm/Disassembler.h"
 #include "disasm/DisasmError.h"
