@@ -37,16 +37,6 @@ void TrikeWindow::draw()
     m_focused = ImGui::IsWindowFocused();
     
     ImGui::Image((ImTextureID)(intptr_t)m_app.trike_texture, trike_window_size);
-    /*
-    if (!m_app.disk_err.empty())
-    {
-        ImGui::Text("%s", m_app.disk_err.c_str());
-    }
-    if (!m_app.ROM_err.empty())
-    {
-        ImGui::Text("%s", m_app.ROM_err.c_str());
-    }
-    */
     ImGui::End();
     ImGui::PopStyleVar(2);
 }

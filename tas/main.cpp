@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 
+#define CLI11_HAS_CODECVT 0
 #include "lib/CLI11/CLI11.hpp"
 #include "tas/TASOptions.h"
 #include "tas/tas.h"

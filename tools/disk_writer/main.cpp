@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "common/constants.h"
+#define CLI11_HAS_CODECVT 0
 #include "lib/CLI11/CLI11.hpp"
 #include "lib/nlohmann/json.hpp"
 

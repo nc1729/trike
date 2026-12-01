@@ -22,7 +22,6 @@ private:
     uint32_t* m_image_data = nullptr;
     // show placeholder image when trike is off
     std::vector<uint32_t> m_blue_screen;
-    SDL_Texture* m_image_texture = nullptr;
 
     // if trike is on, refresh 
     void fetch_image_data();
