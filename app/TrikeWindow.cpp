@@ -35,6 +35,11 @@ void TrikeWindow::draw()
     // set flag if window is focused - app can use this to determine whether to send
     // keyboard input to trike
     m_focused = ImGui::IsWindowFocused();
+
+    // ImGui overrides SDL_ScaleMode for textures
+    // this is set in ImGui_ImplSDLRenderer3_SetupRenderState
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
+    draw_list->AddCallback(ImGui::GetPlatformIO().DrawCallback_SetSamplerFromTex);
     
     ImGui::Image((ImTextureID)(intptr_t)m_app.trike_texture, trike_window_size);
     ImGui::End();
