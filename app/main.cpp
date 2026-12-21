@@ -90,7 +90,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
     {
         return SDL_APP_FAILURE;
     }
-    success = SDL_SetTextureScaleMode(app->trike_texture, SDL_SCALEMODE_NEAREST);
+    success = SDL_SetTextureScaleMode(app->trike_texture, SDL_SCALEMODE_PIXELART);
     if (!success)
     {
         SDL_Log("%s", SDL_GetError());
